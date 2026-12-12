@@ -87,6 +87,7 @@ def cmd_atualizar() -> None:
         except IndexError:
             sys.exit("Erro: ID não existe")
 
+        print("Escolha as novas informações da música")
         info: list = info_musica(config)
         info.append(musica_id)
 
@@ -142,12 +143,12 @@ def cmd_baixar() -> None:
 
 def registrar_metadados() -> dict:
     metadados_registrados: dict = {
-        "registrar_album": input("Escolha o nome do álbum para usar nos metadados: "),
-        "registrar_data": input("Escolha uma data para usar nos metadados: "),
+        "registrar_album": input("Nome do álbum: "),
+        "registrar_data": input("Data de lançamento: "),
     }
 
     try:
-        metadados_registrados["registrar_numero"] = int(input("Escolha o número da música para usar nos metadados: "))
+        metadados_registrados["registrar_numero"] = int(input("Número da música: "))
     except ValueError:
         sys.exit("Erro: valor não é um número inteiro")
 
