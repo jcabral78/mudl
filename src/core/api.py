@@ -10,7 +10,7 @@ def fazer_requisicao(media_id: str):
     for i in range(5):
         try:
             time.sleep(2 * i)
-            resposta: requests.models.Response = requests.get(url, params=params, headers=headers, timeout=30)
+            resposta = requests.get(url, params=params, headers=headers, timeout=30)
             resposta.raise_for_status()
             dados = resposta.json()
         except requests.RequestException as e:
@@ -36,7 +36,6 @@ def fazer_requisicao_capa(release: str) -> requests.models.Response:
 def pegar_metadados(config, media_id: str, release_id: str, metadados_registrados: list) -> dict:
     release: dict
     faixas: dict
-    capa: requests.models.Response
     
     if config.modo == "id":
         dados = fazer_requisicao(media_id)
@@ -48,7 +47,7 @@ def pegar_metadados(config, media_id: str, release_id: str, metadados_registrado
 
         faixas = release["media"][0].get("track") or release["media"][0].get("tracks")
 
-    metadados: dict[any] = {
+    metadados: dict = {
         "nome": metadados_registrados["nome"],
         "artista": metadados_registrados["artista"],
         "album": metadados_registrados["album"] or release.get("title"),

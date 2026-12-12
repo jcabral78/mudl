@@ -28,7 +28,7 @@ class Banco:
     def __exit__(self, tipo, valor, traceback) -> None:
         self.conexao.close()
 
-    def criar(self, info: tuple[any]) -> None:
+    def criar(self, info: tuple) -> None:
         self.cursor.execute("""INSERT INTO musicas (
                                 nome_musica,
                                 nome_artista,
@@ -41,11 +41,11 @@ class Banco:
                             ) VALUES(?, ?, ?, ?, ?, ?, ?, ?)""", info)
         self.conexao.commit()
 
-    def ler(self) -> list[any]:
+    def ler(self):
         resposta = self.cursor.execute("SELECT * FROM musicas")
         return resposta.fetchall()
 
-    def atualizar(self, info: tuple[any]) -> None:
+    def atualizar(self, info: tuple) -> None:
         self.cursor.execute(f"""UPDATE musicas SET
                                     nome_musica = ?,
                                     nome_artista = ?,

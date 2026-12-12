@@ -2,15 +2,15 @@ import argparse
 from . import lib
 
 def main() -> None:
-    parser: argparse.ArgumentParser = argparse.ArgumentParser()
-    grupo: argparse._MutuallyExclusiveGroup = parser.add_mutually_exclusive_group()
+    parser = argparse.ArgumentParser()
+    grupo = parser.add_mutually_exclusive_group()
     
     grupo.add_argument("-c", "--criar", action="store_true")
     grupo.add_argument("-l", "--ler", action="store_true")
     grupo.add_argument("-a", "--atualizar", action="store_true")
     grupo.add_argument("-r", "--remover", action="store_true")
     
-    args: argparse.Namespace = parser.parse_args()
+    args = parser.parse_args()
 
     if args.criar:
         lib.cmd_criar()

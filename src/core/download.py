@@ -4,7 +4,7 @@ from mutagen.id3 import ID3, TIT2, TPE1, TALB, TDRC, TRCK, APIC
 import os
 from .exception import MudlError
 
-def baixar_musica(nome_arquivo, url_youtube, dir_musicas):
+def baixar_musica(nome_arquivo, url_youtube: str, dir_musicas) -> None:
     ydl_opts = {
         'format': 'bestaudio/best',
         'postprocessors': [{
