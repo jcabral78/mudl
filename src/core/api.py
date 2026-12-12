@@ -1,25 +1,26 @@
 import requests
 import time
+from .exception import MudlError
 
 def fazer_requisicao(media_id: str):
-    url = f"https://musicbrainz.org/ws/2/recording/{media_id}"
-    params = {"inc": "artists+releases+media+release-groups", "fmt": "json"}
-    headers = {"User-Agent": "mudl ( https://github.com/jcabral78/mudl )"}
+    url: str = f"https://musicbrainz.org/ws/2/recording/{media_id}"
+    params: dict = {"inc": "artists+releases+media+release-groups", "fmt": "json"}
+    headers: dict = {"User-Agent": "mudl ( https://github.com/jcabral78/mudl )"}
 
     for i in range(5):
         try:
             time.sleep(2 * i)
-            resposta = requests.get(url, params=params, headers=headers, timeout=30)
+            resposta: requests.models.Response = requests.get(url, params=params, headers=headers, timeout=30)
             resposta.raise_for_status()
             dados = resposta.json()
         except requests.RequestException as e:
             if i == 4:
-                raise Exception from e
+                raise MudlError(e)
         else:
             return dados
 
-def fazer_requisicao_capa(release):
-    headers = {"User-Agent": "mudl ( https://github.com/jcabral78/mudl )"}
+def fazer_requisicao_capa(release: str) -> requests.models.Response:
+    headers: dict = {"User-Agent": "mudl ( https://github.com/jcabral78/mudl )"}
 
     for i in range(5):
         try:
@@ -28,30 +29,35 @@ def fazer_requisicao_capa(release):
             capa.raise_for_status()
         except requests.RequestException as e:
             if i == 4:
-                raise Exception from e
+                raise MudlError(e)
         else:
             return capa
 
-def pegar_metadados(media_id: str, release_certa: str, metadados_registrados: list):
+def pegar_metadados(config, media_id: str, release_id: str, metadados_registrados: list) -> dict:
+    release: dict
+    faixas: dict
+    capa: requests.models.Response
     
-    dados = fazer_requisicao(media_id)
+    if config.modo == "id":
+        dados = fazer_requisicao(media_id)
 
-    for releases in dados["releases"]:
-        if releases["id"] == release_certa:
-            release = releases
-            break
+        for releases in dados["releases"]:
+            if releases["id"] == release_id:
+                release = releases
+                break
 
-    faixas = release["media"][0].get("track") or release["media"][0].get("tracks")
+        faixas = release["media"][0].get("track") or release["media"][0].get("tracks")
 
-    capa = fazer_requisicao_capa(release["id"])
-    
-    metadados: dict = {
-        "nome": metadados_registrados["nome_musica"] or dados["title"],
-        "artista": metadados_registrados["nome_artista"] or dados["artist-credit"][0]["name"],
-        "album": metadados_registrados["album"] or release["title"],
+    metadados: dict[any] = {
+        "nome": metadados_registrados["nome"],
+        "artista": metadados_registrados["artista"],
+        "album": metadados_registrados["album"] or release.get("title"),
         "data": metadados_registrados["data"] or release.get("date"),
-        "numero": metadados_registrados["numero"] or faixas[0]["position"],
-        "capa": capa.content
+        "numero": metadados_registrados["numero"] or faixas[0].get("position"),
     }
+
+    if config.pegar_capa:
+        capa = fazer_requisicao_capa(release_id)
+        metadados["capa"] = capa.content
 
     return metadados

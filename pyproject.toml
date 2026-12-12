@@ -2,10 +2,13 @@
 requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
+[tool.setuptools-git-versioning]
+enabled = true
+
 [project]
 name = "mudl"
-version = "0.3.0"
-requires-python = ">=3.10"
+dynamic = ["version"]
+requires-python = ">=3.12"
 license = "GPL-3.0-or-later"
 dependencies = [
     "requests",
@@ -14,7 +17,10 @@ dependencies = [
 ]
 
 [project.scripts]
-mudl = "mudl:main"
+mudl = "src.cli.main:main"
 
 [tool.setuptools]
 py-modules = ["mudl"]
+
+[tool.setuptools.packages.find]
+where = ["."]
