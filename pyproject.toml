@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=77"]
+requires = ["setuptools>=77", "setuptools-git-versioning>=2"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools-git-versioning]
@@ -12,15 +12,12 @@ requires-python = ">=3.12"
 license = "GPL-3.0-or-later"
 dependencies = [
     "requests",
-    "yt-dlp[default]",
+    "yt-dlp[default,deno]",
     "mutagen",
 ]
 
 [project.scripts]
 mudl = "src.cli.main:main"
-
-[tool.setuptools]
-py-modules = ["mudl"]
 
 [tool.setuptools.packages.find]
 where = ["."]
