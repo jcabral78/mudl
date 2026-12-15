@@ -5,16 +5,16 @@ Uma ferramenta do terminal que instala músicas e adiciona metadados.
 ## Como Usar
 
     # Adicionar uma música
-    mudl -c
+    mudl criar
 
     # Ver todas as músicas registradas
-    mudl -l
+    mudl ler
 
     # Atualizar o registro de uma música
-    mudl -a
+    mudl atualizar
 
     # Remover o registro de uma música
-    mudl -r
+    mudl remover
 
     # Instalar as músicas registradas
     mudl
@@ -47,7 +47,7 @@ O arquivo `config.json` pode ser encontrado no diretório `$XDG_CONFIG_HOME/mudl
 - ffmpeg
 ***
 
-É possível instalar a ferramenta com o gerenciador de pacotes em python de sua preferência.
+É possível instalar a ferramenta com um gerenciador de pacotes em python de sua preferência.
 
 Exemplo de instalação usando o uv:
 
