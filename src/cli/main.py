@@ -3,29 +3,26 @@ from . import lib
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    grupo = parser.add_mutually_exclusive_group()
+    subparser = parser.add_subparsers(dest='cmd')
     
-    grupo.add_argument("-c", "--criar", action="store_true")
-    grupo.add_argument("-l", "--ler", action="store_true")
-    grupo.add_argument("-a", "--atualizar", action="store_true")
-    grupo.add_argument("-r", "--remover", action="store_true")
+    subparser.add_parser("criar")
+    subparser.add_parser("ler")
+    subparser.add_parser("atualizar")
+    subparser.add_parser("remover")
     
     args = parser.parse_args()
 
-    if args.criar:
-        lib.cmd_criar()
-    
-    elif args.ler:
-        lib.cmd_ler()
-
-    elif args.atualizar:
-        lib.cmd_atualizar()
-    
-    elif args.remover:
-        lib.cmd_remover()
-    
-    else: 
-        lib.cmd_baixar()
+    match args.cmd:
+        case "criar":
+            lib.cmd_criar()
+        case "ler":
+            lib.cmd_ler()
+        case "atualizar":
+            lib.cmd_atualizar()
+        case "remover":
+            lib.cmd_remover()
+        case _:
+            lib.cmd_baixar()
 
 if __name__ == "__main__":
     main()
