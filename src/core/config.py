@@ -12,6 +12,12 @@ class Config:
         self.db_caminho: Path = dir_config / "mudl.db"
         config_caminho: Path = dir_config / "config.json"
 
+        cookies_caminho: Path = dir_config / "cookies.txt"
+        if cookies_caminho.is_file():
+            self.cookies = cookies_caminho
+        else:
+            self.cookies = None
+
         modo_opcoes: tuple[str] = ("banco", "id")
         capa_opcoes: tuple[bool] = (True, False)
 

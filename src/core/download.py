@@ -2,10 +2,13 @@ import yt_dlp
 from yt_dlp.utils import DownloadError
 from mutagen.id3 import ID3, TIT2, TPE1, TALB, TDRC, TRCK, APIC
 import os
+import random
+import time
 from .exception import MudlError
 
-def baixar_musica(nome_arquivo, url_youtube: str, dir_musicas) -> None:
+def baixar_musica(nome_arquivo, url_youtube: str, dir_musicas, cookies) -> None:
     ydl_opts = {
+        'cookiefile': cookies,
         'format': 'bestaudio/best',
         'postprocessors': [{
             'key': 'FFmpegExtractAudio',
@@ -18,6 +21,7 @@ def baixar_musica(nome_arquivo, url_youtube: str, dir_musicas) -> None:
     }
 
     for i in range(5):
+        time.sleep(random.uniform(5, 10))
         try:
             with yt_dlp.YoutubeDL(ydl_opts) as ydl:
                 ydl.download([url_youtube])

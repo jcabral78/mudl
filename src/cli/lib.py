@@ -135,7 +135,7 @@ def cmd_baixar() -> None:
 
             print(f"Baixando: {nome_arquivo}")
             try:
-                download.baixar_musica(nome_arquivo, registros["url"], config.dir_musicas)
+                download.baixar_musica(nome_arquivo, registros["url"], config.dir_musicas, config.cookies)
             except MudlError as e:
                 sys.exit(f"Erro: não foi possível fazer o download da música\n{e}")
 
