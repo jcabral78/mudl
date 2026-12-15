@@ -14,7 +14,7 @@ class Config:
 
         cookies_caminho: Path = dir_config / "cookies.txt"
         if cookies_caminho.is_file():
-            self.cookies = cookies_caminho
+            self.cookies = str(cookies_caminho)
         else:
             self.cookies = None
 
